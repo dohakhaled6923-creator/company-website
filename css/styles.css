@@ -1,0 +1,38 @@
+/* ==========================================================================
+   ملف التنسيقات الإضافي للصفحات الفرعية (store.html / legal.html)
+   يستورد التنسيقات الأساسية من styles/main.css دون تغيير تصميم الموقع الرئيسي.
+   ========================================================================== */
+@import url("../styles/main.css");
+
+.page-header {
+  padding-block: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-alt) 60%, transparent);
+}
+
+.page-header__title {
+  margin-top: 0.5rem;
+}
+
+.legal-content {
+  max-width: 78ch;
+  margin-inline: auto;
+  display: grid;
+  gap: 2rem;
+}
+
+.legal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 1rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.legal-card h2 {
+  margin-bottom: 0.75rem;
+}
+
+.legal-card p + p {
+  margin-top: 0.75rem;
+}
+

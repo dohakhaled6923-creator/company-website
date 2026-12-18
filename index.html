@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description"
+    content="نوفاكود — متجر حلول برمجية: قوالب وواجهات وأدوات جاهزة تساعدك على إطلاق منتجك الرقمي بسرعة.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>نوفاكود | متجر الحلول البرمجية</title>
+
+  <!-- الأيقونة والخطوط والملف الوحيد للتصميم -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles/main.css">
+
+  <!--
+    سكربت صغير جداً يعمل قبل رسم الصفحة:
+    يقرأ اللغة والوضع (فاتح/داكن) من localStorage حتى لا "تومض" الصفحة
+    بالوضع الخاطئ عند إعادة التحميل.
+  -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var theme = localStorage.getItem('novacode:theme');
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.dataset.theme = theme;
+        }
+        var lang = localStorage.getItem('novacode:lang');
+        if (lang === 'ar' || lang === 'en') {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        }
+      } catch (e) { /* المتصفح قد يمنع التخزين في وضع التصفح الخاص */ }
+    })();
+  </script>
+  <script src="scripts/app.js" defer></script>
+  <noscript>
+    <style>
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <!--
+    خلفية الصفحة: طبقة ثابتة خلف كل المحتوى.
+    التدرّج والهالات الملوّنة تتحرك ببطء شديد حتى لا تشتت القارئ.
+  -->
+  <div class="bg-fx" aria-hidden="true">
+    <span class="bg-fx__blob bg-fx__blob--one"></span>
+    <span class="bg-fx__blob bg-fx__blob--two"></span>
+    <span class="bg-fx__blob bg-fx__blob--three"></span>
+    <span class="bg-fx__grid"></span>
+
+    <!-- صفحات كود شبه شفافة تطفو ببطء في الخلفية -->
+    <pre class="bg-fx__sheet bg-fx__sheet--one" dir="ltr"><code>const launch = async (idea) =&gt; {
+  const product = await nova.build(idea);
+  return product.deploy();
+};</code></pre>
+    <pre class="bg-fx__sheet bg-fx__sheet--two" dir="ltr"><code>function deploy(app) {
+  build(app);
+  test(app);
+  return ship(app);
+}</code></pre>
+    <pre class="bg-fx__sheet bg-fx__sheet--three" dir="ltr"><code>:root {
+  --accent: #4f46e5;
+  --radius: 14px;
+}</code></pre>
+
+    <!-- لابتوب شبه شفاف يتحرك ببطء خلف المحتوى -->
+    <div class="bg-fx__laptop">
+      <span class="bg-fx__laptop-screen">
+        <span class="bg-fx__laptop-bar"><i></i><i></i><i></i></span>
+        <span class="bg-fx__laptop-lines">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </span>
+      </span>
+      <span class="bg-fx__laptop-base"></span>
+    </div>
+  </div>
+
+  <!-- رابط تخطي: أول ما يصله مستخدم الكيبورد، ينقله مباشرة للمحتوى -->
+  <a class="skip-link" href="#main" data-i18n="skip">تجاوز إلى المحتوى</a>
+
+  <!--
+    مكتبة أيقونات SVG داخل الصفحة.
+    نستخدمها لاحقاً بـ <use href="#i-cart"> حتى لا نكرر كود الأيقونات.
+  -->
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-cart" viewBox="0 0 24 24">
+      <path d="M3 4h2l2.3 10.6a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6" />
+      <circle cx="10" cy="20" r="1.4" />
+      <circle cx="18" cy="20" r="1.4" />
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path
+        d="M3.6 9h16.8M3.6 15h16.8M12 3c2.5 2.4 3.8 5.6 3.8 9S14.5 18.6 12 21C9.5 18.6 8.2 15.4 8.2 12S9.5 5.4 12 3Z" />
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.2-3.2" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <path d="M5 12h14" />
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M12 19V5M6 11l6-6 6 6" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M12 3 2.8 20h18.4L12 3Z" />
+      <path d="M12 9v5M12 17.2v.1" />
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6M12 7.5v.1" />
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24">
+      <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24">
+      <path d="M4 13v-1a8 8 0 0 1 16 0v1" />
+      <path d="M4 13h3v5H5.5A1.5 1.5 0 0 1 4 16.5V13ZM20 13h-3v5h1.5a1.5 1.5 0 0 0 1.5-1.5V13ZM17 18c0 2-2 3-5 3" />
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3.5 6.5 8.5 6 8.5-6" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3.5 2" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path
+        d="M9 19c-4 1.2-4-2.2-6-2.7m12 5v-3.6c0-1 .1-1.5-.5-2.1 2.3-.2 4.7-1.1 4.7-5.1a4 4 0 0 0-1.1-2.8 3.7 3.7 0 0 0-.1-2.8s-.9-.3-3 1.1a10.4 10.4 0 0 0-5.4 0C6.5 4.6 5.6 4.9 5.6 4.9a3.7 3.7 0 0 0-.1 2.8A4 4 0 0 0 4.4 10c0 4 2.4 4.9 4.7 5.1-.6.6-.6 1.2-.5 2.1V21" />
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24">
+      <path d="M6 9v11M6 5.5v.1M10.5 20v-6a3.5 3.5 0 0 1 7 0v6M10.5 9v11" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M4 4l16 16M20 4 4 20" />
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />
+    </symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24">
+      <rect x="4.5" y="4.5" width="15" height="10" rx="1.6" />
+      <path d="M2.2 18.5h19.6l-1.4-4H3.6l-1.4 4Z" />
+    </symbol>
+  </svg>
+
+  <!-- ======================= الهيدر الثابت ======================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#home" aria-label="نوفاكود — الرئيسية" data-i18n-aria="header.brandHome">
+        <img src="assets/logo.svg" alt="" width="42" height="42">
+        <span class="brand__text">
+          <strong>NovaCode</strong>
+          <small data-i18n="brand.tagline">حلول برمجية</small>
+        </span>
+      </a>
+
+      <!-- قائمة التنقل: أفقية على الشاشات الكبيرة، وتصبح لوحة منسدلة عند 720px وأقل -->
+      <nav class="nav" id="primary-nav" aria-label="التنقل الرئيسي" data-i18n-aria="nav.label">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#home" data-i18n="nav.home">الرئيسية</a></li>
+          <li><a class="nav__link" href="#store" data-i18n="nav.store">المتجر</a></li>
+          <li><a class="nav__link" href="#contact" data-i18n="nav.contact">تواصل معنا</a></li>
+          <li><a class="nav__link" href="#testimonials" data-i18n="nav.testimonials">آراء العملاء</a></li>
+          <li><a class="nav__link" href="#why" data-i18n="nav.why">لماذا نحن</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+          <svg class="icon icon-moon" aria-hidden="true">
+            <use href="#i-moon"></use>
+          </svg>
+          <svg class="icon icon-sun" aria-hidden="true">
+            <use href="#i-sun"></use>
+          </svg>
+        </button>
+
+        <button class="icon-btn lang-toggle" id="lang-toggle" type="button" aria-label="التبديل إلى الإنجليزية"
+          data-i18n-aria="header.lang">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-globe"></use>
+          </svg>
+          <span class="lang-toggle__label" id="lang-label">EN</span>
+        </button>
+
+        <button class="icon-btn cart-btn" id="cart-toggle" type="button" aria-label="فتح سلة الشراء">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-cart"></use>
+          </svg>
+          <span class="cart-btn__badge" id="cart-badge" hidden>0</span>
+        </button>
+
+        <!-- زر القائمة يظهر فقط على الشاشات الصغيرة -->
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+          aria-controls="primary-nav" aria-label="فتح القائمة">
+          <svg class="icon icon-menu" aria-hidden="true">
+            <use href="#i-menu"></use>
+          </svg>
+          <svg class="icon icon-close" aria-hidden="true">
+            <use href="#i-close"></use>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================= البطل (Hero) ======================= -->
+    <section class="hero" id="home">
+      <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow reveal">
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-spark"></use>
+            </svg>
+            <span data-i18n="hero.eyebrow">استوديو برمجي مستقل</span>
+          </p>
+
+          <h1 class="hero__title reveal">
+            <span data-i18n="hero.title1">نبني لك</span>
+            <span class="gradient-text" data-i18n="hero.titleAccent">منتجاً رقمياً</span>
+            <span data-i18n="hero.title2">يستحق الإطلاق</span>
+          </h1>
+
+          <p class="hero__lead reveal" data-i18n="hero.lead">
+            من قوالب جاهزة إلى أنظمة متكاملة، نوفاكود توفّر أدوات برمجية أنيقة وسريعة تساعدك على إطلاق فكرتك بثقة.
+          </p>
+
+          <div class="hero__actions reveal">
+            <a class="btn btn--primary" href="#store">
+              <span data-i18n="hero.ctaShop">تصفح المتجر</span>
+              <svg class="icon icon--flip" aria-hidden="true">
+                <use href="#i-arrow-up"></use>
+              </svg>
+            </a>
+            <a class="btn btn--ghost" href="#contact">
+              <span data-i18n="hero.ctaContact">احجز استشارة</span>
+            </a>
+          </div>
+
+          <p class="hero__note reveal">
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-check"></use>
+            </svg>
+            <span data-i18n="hero.note">دفع آمن · تسليم فوري · دعم مدى الحياة</span>
+          </p>
+
+          <dl class="hero__stats reveal">
+            <div class="stat">
+              <dt data-i18n="hero.stat1">مشروع منجز</dt>
+              <dd>120+</dd>
+            </div>
+            <div class="stat">
+              <dt data-i18n="hero.stat2">رضا العملاء</dt>
+              <dd>98%</dd>
+            </div>
+            <div class="stat">
+              <dt data-i18n="hero.stat3">سنوات خبرة</dt>
+              <dd>8</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- لوحة معاينة تجميلية لمتجر رقمي (للزينة فقط) -->
+        <div class="hero__visual reveal" aria-hidden="true">
+          <span class="showcase__halo"></span>
+          <span class="showcase__ring"></span>
+
+          <div class="showcase">
+            <div class="showcase__bar">
+              <span class="showcase__dot showcase__dot--red"></span>
+              <span class="showcase__dot showcase__dot--amber"></span>
+              <span class="showcase__dot showcase__dot--green"></span>
+              <span class="showcase__url" dir="ltr">novacode.dev/store</span>
+            </div>
+
+            <div class="showcase__banner">
+              <span class="showcase__pill"></span>
+              <span class="showcase__line showcase__line--lg"></span>
+              <span class="showcase__line showcase__line--md"></span>
+              <span class="showcase__cta"><i></i></span>
+              <span class="showcase__orb showcase__orb--a"></span>
+              <span class="showcase__orb showcase__orb--b"></span>
+            </div>
+
+            <div class="showcase__grid">
+              <div class="showcase__tile">
+                <span class="showcase__thumb showcase__thumb--violet"></span>
+                <span class="showcase__line showcase__line--sm"></span>
+                <span class="showcase__line showcase__line--xs"></span>
+              </div>
+              <div class="showcase__tile">
+                <span class="showcase__thumb showcase__thumb--cyan"></span>
+                <span class="showcase__line showcase__line--sm"></span>
+                <span class="showcase__line showcase__line--xs"></span>
+              </div>
+              <div class="showcase__tile">
+                <span class="showcase__thumb showcase__thumb--green"></span>
+                <span class="showcase__line showcase__line--sm"></span>
+                <span class="showcase__line showcase__line--xs"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-card--a">
+            <span class="float-card__icon"><svg class="icon" aria-hidden="true">
+                <use href="#i-zap"></use>
+              </svg></span>
+            <span data-i18n="hero.badge1">أداء فائق</span>
+          </div>
+          <div class="float-card float-card--b">
+            <span class="float-card__icon float-card__icon--green"><svg class="icon" aria-hidden="true">
+                <use href="#i-check"></use>
+              </svg></span>
+            <span data-i18n="hero.badge2">كود نظيف</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط الأدوات التقنية -->
+    <div class="trust">
+      <div class="container trust__inner">
+        <span class="trust__label" data-i18n="trust.label">نتقن الأدوات التي تعتمد عليها</span>
+        <ul class="trust__list">
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>JavaScript</li>
+          <li>Git</li>
+          <li>GitHub</li>
+          <li>Figma</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ======================= المتجر ======================= -->
+    <section class="section" id="store">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow"><svg class="icon" aria-hidden="true">
+              <use href="#i-cart"></use>
+            </svg><span data-i18n="store.eyebrow">المتجر</span></p>
+          <h2 data-i18n="store.title">أدوات جاهزة، نتائج أسرع</h2>
+          <p class="section__lead" data-i18n="store.lead">منتجات رقمية قابلة للتحميل فوراً، مبنية بمعايير عالية وقابلة
+            للتخصيص.</p>
+        </div>
+
+        <div class="store__toolbar reveal">
+          <div class="search">
+            <label class="sr-only" for="store-search" data-i18n="store.searchLabel">ابحث في المتجر</label>
+            <svg class="icon search__icon" aria-hidden="true">
+              <use href="#i-search"></use>
+            </svg>
+            <input id="store-search" type="search" autocomplete="off" placeholder="ابحث باسم المنتج أو الوصف..."
+              data-i18n-placeholder="store.searchPlaceholder">
+            <button class="search__clear" id="search-clear" type="button" hidden aria-label="مسح البحث"
+              data-i18n-aria="store.clearSearch">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-close"></use>
+              </svg>
+            </button>
+          </div>
+
+          <div class="filters" role="group" aria-label="تصفية حسب النوع" data-i18n-aria="store.filterLabel">
+            <button class="chip is-active" type="button" data-filter="all" aria-pressed="true"
+              data-i18n="filter.all">الكل</button>
+            <button class="chip" type="button" data-filter="templates" aria-pressed="false"
+              data-i18n="filter.templates">قوالب</button>
+            <button class="chip" type="button" data-filter="ui" aria-pressed="false" data-i18n="filter.ui">واجهات
+              UI</button>
+            <button class="chip" type="button" data-filter="tools" aria-pressed="false"
+              data-i18n="filter.tools">أدوات</button>
+          </div>
+        </div>
+
+        <p class="results" id="store-results" role="status" aria-live="polite"></p>
+
+        <!-- البطاقات تُبنى هنا بالجافاسكربت من مصفوفة المنتجات -->
+        <div class="products" id="products-grid"></div>
+
+        <div class="empty-state" id="store-empty" hidden>
+          <span class="empty-state__icon"><svg class="icon" aria-hidden="true">
+              <use href="#i-search"></use>
+            </svg></span>
+          <h3 data-i18n="store.emptyTitle">لا توجد نتائج مطابقة</h3>
+          <p data-i18n="store.emptyText">جرّب كلمة بحث أخرى أو اختر تصنيفاً مختلفاً.</p>
+          <button class="btn btn--soft" id="reset-search" type="button" data-i18n="store.emptyReset">إعادة ضبط
+            البحث</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= تواصل معنا ======================= -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <div class="contact">
+          <div class="contact__intro reveal">
+            <p class="eyebrow"><svg class="icon" aria-hidden="true">
+                <use href="#i-mail"></use>
+              </svg><span data-i18n="contact.eyebrow">تواصل معنا</span></p>
+            <h2 data-i18n="contact.title">لديك فكرة؟ لنبدأها.</h2>
+            <p class="section__lead" data-i18n="contact.lead">أخبرنا عن مشروعك أو سؤالك، وسنعود إليك خلال يوم عمل واحد.
+            </p>
+
+            <div class="contact__info">
+              <div class="info-card">
+                <span class="info-card__icon"><svg class="icon" aria-hidden="true">
+                    <use href="#i-mail"></use>
+                  </svg></span>
+                <div><span data-i18n="contact.emailLabel">البريد</span><a href="mailto:hello@novacode.dev"
+                    dir="ltr">hello@novacode.dev</a></div>
+              </div>
+              <div class="info-card">
+                <span class="info-card__icon"><svg class="icon" aria-hidden="true">
+                    <use href="#i-clock"></use>
+                  </svg></span>
+                <div><span data-i18n="contact.hoursLabel">أوقات العمل</span><strong data-i18n="contact.hours">الأحد –
+                    الخميس، 9 صباحاً – 6 مساءً</strong></div>
+              </div>
+              <div class="info-card">
+                <span class="info-card__icon"><svg class="icon" aria-hidden="true">
+                    <use href="#i-pin"></use>
+                  </svg></span>
+                <div><span data-i18n="contact.locationLabel">الموقع</span><strong data-i18n="contact.location">عمّان،
+                    الأردن — نعمل عن بُعد</strong></div>
+              </div>
+            </div>
+
+            <p class="contact__reply"><svg class="icon" aria-hidden="true">
+                <use href="#i-check"></use>
+              </svg><span data-i18n="contact.reply">متوسط وقت الرد: أقل من 24 ساعة</span></p>
+          </div>
+
+          <form class="form-card reveal" id="contact-form" novalidate>
+            <div class="field-grid">
+              <div class="field">
+                <label for="contact-name" data-i18n="contact.name">الاسم الكامل</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="مثال: سارة أحمد"
+                  data-i18n-placeholder="contact.namePh" aria-describedby="contact-name-error" required>
+                <span class="field__error" id="contact-name-error" data-error-key=""></span>
+              </div>
+
+              <div class="field">
+                <label for="contact-email" data-i18n="contact.email">البريد الإلكتروني</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="name@example.com"
+                  data-i18n-placeholder="contact.emailPh" aria-describedby="contact-email-error" required>
+                <span class="field__error" id="contact-email-error" data-error-key=""></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field__label-row">
+                <label for="contact-message" data-i18n="contact.message">رسالتك</label>
+                <span class="char-count" id="message-count">0 / 500</span>
+              </div>
+              <textarea id="contact-message" name="message" rows="5" maxlength="500"
+                placeholder="اكتب تفاصيل مشروعك أو استفسارك..." data-i18n-placeholder="contact.messagePh"
+                aria-describedby="contact-message-error" required></textarea>
+              <span class="field__error" id="contact-message-error" data-error-key=""></span>
+            </div>
+
+            <button class="btn btn--primary btn--block" type="submit">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-mail"></use>
+              </svg>
+              <span data-i18n="contact.send">إرسال الرسالة</span>
+            </button>
+            <p class="form-note" data-i18n="contact.note">بإرسالك الرسالة أنت توافق على سياسة الخصوصية.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= آراء العملاء ======================= -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <p class="eyebrow"><svg class="icon" aria-hidden="true">
+              <use href="#i-spark"></use>
+            </svg><span data-i18n="testimonials.eyebrow">آراء العملاء</span></p>
+          <h2 data-i18n="testimonials.title">ثقة تُبنى بالنتائج</h2>
+          <p class="section__lead" data-i18n="testimonials.lead">أكثر من 1,200 فريق يستخدم أدواتنا لإطلاق منتجاتهم.</p>
+        </div>
+
+        <div class="testimonials">
+          <figure class="testimonial reveal">
+            <div class="testimonial__stars" role="img" aria-label="5 من 5 نجوم" data-i18n-aria="testimonials.stars">★★★★★</div>
+            <blockquote data-i18n="t1.quote">وفّرت عليّ أسابيع من العمل. القالب نظيف وسهل التخصيص، والدعم كان سريعاً
+              جداً.</blockquote>
+            <figcaption class="testimonial__author">
+              <span class="avatar" aria-hidden="true">س</span>
+              <span><strong data-i18n="t1.name">سارة العلي</strong><small data-i18n="t1.role">مصممة
+                  منتجات</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial reveal">
+            <div class="testimonial__stars" role="img" aria-label="5 من 5 نجوم" data-i18n-aria="testimonials.stars">★★★★★</div>
+            <blockquote data-i18n="t2.quote">أفضل ما في الحزمة هو الاهتمام بالتفاصيل: الحالات، الأخطاء، والوصولية.
+            </blockquote>
+            <figcaption class="testimonial__author">
+              <span class="avatar avatar--amber" aria-hidden="true">ع</span>
+              <span><strong data-i18n="t2.name">عمر خالد</strong><small data-i18n="t2.role">مهندس واجهات</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial reveal">
+            <div class="testimonial__stars" role="img" aria-label="5 من 5 نجوم" data-i18n-aria="testimonials.stars">★★★★★</div>
+            <blockquote data-i18n="t3.quote">استخدمنا عدة API Starter Kit في مشروعين، وكانت البداية أسرع بكثير.
+            </blockquote>
+            <figcaption class="testimonial__author">
+              <span class="avatar avatar--green" aria-hidden="true">ل</span>
+              <span><strong data-i18n="t3.name">ليان حداد</strong><small data-i18n="t3.role">مؤسسة شركة
+                  ناشئة</small></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= لماذا نحن ======================= -->
+    <section class="section section--alt" id="why">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <p class="eyebrow"><svg class="icon" aria-hidden="true">
+              <use href="#i-shield"></use>
+            </svg><span data-i18n="why.eyebrow">لماذا نوفاكود؟</span></p>
+          <h2 data-i18n="why.title">نصنع الفرق في كل تفصيل</h2>
+          <p class="section__lead" data-i18n="why.lead">لا نبيع ملفات فقط؛ نقدّم أدوات مدروسة توفّر وقتك وتقلّل الأخطاء.
+          </p>
+        </div>
+
+        <div class="features">
+          <article class="feature reveal">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true">
+                <use href="#i-code"></use>
+              </svg></span>
+            <h3 data-i18n="why.1.title">كود نظيف ومقروء</h3>
+            <p data-i18n="why.1.text">تعليقات واضحة وتنظيم منطقي يسهّل التعديل والتوسّع لاحقاً.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__icon feature__icon--amber"><svg class="icon" aria-hidden="true">
+                <use href="#i-zap"></use>
+              </svg></span>
+            <h3 data-i18n="why.2.title">سرعة وأداء</h3>
+            <p data-i18n="why.2.text">ملفات خفيفة بدون مكتبات ثقيلة، مع تحميل سريع على كل الأجهزة.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__icon feature__icon--green"><svg class="icon" aria-hidden="true">
+                <use href="#i-shield"></use>
+              </svg></span>
+            <h3 data-i18n="why.3.title">وصول للجميع</h3>
+            <p data-i18n="why.3.text">تباين جيد، دعم لوحة المفاتيح، ولمسات صديقة للشاشات اللمسية.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__icon feature__icon--rose"><svg class="icon" aria-hidden="true">
+                <use href="#i-headset"></use>
+              </svg></span>
+            <h3 data-i18n="why.4.title">دعم حقيقي</h3>
+            <p data-i18n="why.4.text">نجيب على أسئلتك خلال 24 ساعة، ونحدّث منتجاتنا باستمرار.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= التذييل ======================= -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#home" aria-label="نوفاكود — الرئيسية" data-i18n-aria="header.brandHome">
+          <img src="assets/logo.svg" alt="" width="40" height="40">
+          <span class="brand__text"><strong>NovaCode</strong></span>
+        </a>
+        <p data-i18n="footer.tagline">أدوات برمجية صغيرة، فرق كبيرة.</p>
+        <div class="socials">
+          <a class="social" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-github"></use>
+            </svg>
+          </a>
+          <a class="social" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-linkedin"></use>
+            </svg>
+          </a>
+          <a class="social" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-x"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer__col" aria-label="روابط سريعة" data-i18n-aria="footer.links">
+        <h3 data-i18n="footer.links">روابط سريعة</h3>
+        <a href="#home" data-i18n="nav.home">الرئيسية</a>
+        <a href="#store" data-i18n="nav.store">المتجر</a>
+        <a href="#contact" data-i18n="nav.contact">تواصل معنا</a>
+        <a href="#testimonials" data-i18n="nav.testimonials">آراء العملاء</a>
+        <a href="#why" data-i18n="nav.why">لماذا نحن</a>
+      </nav>
+
+      <div class="footer__col">
+        <h3 data-i18n="footer.contact">تواصل</h3>
+        <a href="mailto:hello@novacode.dev" dir="ltr">hello@novacode.dev</a>
+        <span data-i18n="contact.location">عمّان، الأردن — نعمل عن بُعد</span>
+        <span data-i18n="contact.hours">الأحد – الخميس، 9 صباحاً – 6 مساءً</span>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; <span id="year">2026</span> <span data-i18n="footer.rights">نوفاكود. جميع الحقوق محفوظة.</span></p>
+      <p data-i18n="footer.built">صُنع بـ HTML وCSS وJavaScript</p>
+    </div>
+  </footer>
+
+  <!--
+    مؤشر تقدّم القراءة: خط عمودي في زاوية الصفحة،
+    وجهاز كمبيوتر صغير ينزل مع التمرير ويصعد مع الرجوع،
+    ويظهر بجانبه نسبة ما تبقّى من الصفحة.
+  -->
+  <div class="read-rail" id="read-rail" aria-hidden="true">
+    <span class="read-rail__line">
+      <span class="read-rail__fill"></span>
+      <span class="read-rail__thumb">
+        <svg class="read-rail__icon" viewBox="0 0 24 24" focusable="false">
+          <use href="#i-laptop"></use>
+        </svg>
+        <span class="read-rail__pct" id="read-rail-pct">0%</span>
+      </span>
+    </span>
+  </div>
+
+  <!-- زر العودة للأعلى -->
+  <button class="to-top" id="to-top" type="button" aria-label="العودة إلى الأعلى" data-i18n-aria="footer.top" hidden>
+    <svg class="icon" aria-hidden="true">
+      <use href="#i-arrow-up"></use>
+    </svg>
+  </button>
+
+  <!-- الطبقة المعتمة التي تظهر خلف السلة والنوافذ -->
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- ======================= سلة الشراء (Drawer) ======================= -->
+  <div class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <header class="cart-drawer__head">
+      <h2 id="cart-title" tabindex="-1">
+        <span data-i18n="cart.title">سلة الشراء</span>
+        <span class="count-pill" id="cart-pill">0</span>
+      </h2>
+      <button class="icon-btn" type="button" data-close-dialog data-autofocus aria-label="إغلاق السلة"
+        data-i18n-aria="cart.close">
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-close"></use>
+        </svg>
+      </button>
+    </header>
+
+    <div class="cart-drawer__body" id="cart-items"></div>
+
+    <footer class="cart-drawer__foot" id="cart-footer" hidden>
+      <div class="cart-total">
+        <span data-i18n="cart.subtotal">المجموع الفرعي</span>
+        <strong id="cart-subtotal">$0</strong>
+      </div>
+      <p class="cart-note" data-i18n="cart.taxNote">الأسعار بالدولار الأمريكي. لا توجد رسوم إضافية.</p>
+      <button class="btn btn--primary btn--block" id="checkout-btn" type="button">
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-shield"></use>
+        </svg>
+        <span data-i18n="cart.checkout">إتمام الشراء</span>
+      </button>
+      <button class="link-danger" id="clear-cart-btn" type="button" data-i18n="cart.clear">إفراغ السلة</button>
+    </footer>
+  </div>
+
+  <!-- سكربت احتياطي: لو تعطّل JavaScript تظهر الأقسام بدل أن تبقى مخفية -->
+
+  <!-- ======================= نافذة تأكيد الحذف ======================= -->
+  <div class="modal modal--sm" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title"
+    aria-describedby="confirm-text" hidden>
+    <div class="modal__panel">
+      <span class="modal__icon modal__icon--danger" aria-hidden="true">
+        <svg class="icon">
+          <use href="#i-trash"></use>
+        </svg>
+      </span>
+      <h2 id="confirm-title" tabindex="-1">حذف المنتج؟</h2>
+      <p id="confirm-text"></p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" id="confirm-cancel" type="button" data-autofocus
+          data-i18n="confirm.cancel">إلغاء</button>
+        <button class="btn btn--danger" id="confirm-ok" type="button" data-i18n="confirm.remove">حذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= نافذة إتمام الشراء ======================= -->
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="modal__panel modal__panel--wide">
+      <header class="modal__head">
+        <h2 id="checkout-title" tabindex="-1" data-i18n="checkout.title">إتمام الشراء</h2>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="إغلاق صفحة الدفع"
+          data-i18n-aria="checkout.close">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-close"></use>
+          </svg>
+        </button>
+      </header>
+
+      <div id="checkout-body">
+        <div class="checkout-summary" id="checkout-summary"></div>
+
+        <form id="checkout-form" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="checkout-name" data-i18n="checkout.name">الاسم الكامل</label>
+              <input id="checkout-name" name="name" type="text" autocomplete="name" placeholder="مثال: سارة أحمد"
+                data-i18n-placeholder="checkout.namePh" aria-describedby="checkout-name-error" required>
+              <span class="field__error" id="checkout-name-error" data-error-key=""></span>
+            </div>
+
+            <div class="field">
+              <label for="checkout-email" data-i18n="checkout.email">البريد الإلكتروني</label>
+              <input id="checkout-email" name="email" type="email" autocomplete="email" placeholder="name@example.com"
+                data-i18n-placeholder="checkout.emailPh" aria-describedby="checkout-email-error" required>
+              <span class="field__error" id="checkout-email-error" data-error-key=""></span>
+            </div>
+          </div>
+
+          <fieldset class="payment">
+            <legend data-i18n="checkout.payment">طريقة الدفع</legend>
+            <div class="payment__options">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="card" checked>
+                <span class="payment-option__box"><svg class="icon" aria-hidden="true">
+                    <use href="#i-cart"></use>
+                  </svg><span data-i18n="checkout.card">بطاقة تجريبية</span></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="paypal">
+                <span class="payment-option__box"><span class="payment-option__letter"
+                    aria-hidden="true">P</span><span>PayPal</span></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="bank">
+                <span class="payment-option__box"><svg class="icon" aria-hidden="true">
+                    <use href="#i-shield"></use>
+                  </svg><span data-i18n="checkout.bank">تحويل بنكي</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field field--checkbox" id="terms-field">
+            <label class="checkbox" for="checkout-terms">
+              <input id="checkout-terms" name="terms" type="checkbox" aria-describedby="checkout-terms-error" required>
+              <span data-i18n="checkout.terms">أوافق على شروط الاستخدام وسياسة الاسترجاع.</span>
+            </label>
+            <span class="field__error" id="checkout-terms-error" data-error-key=""></span>
+          </div>
+
+          <p class="form-note form-note--box">
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-info"></use>
+            </svg>
+            <span data-i18n="checkout.demoNote">هذا متجر تجريبي؛ لن تتم أي عملية دفع فعلية.</span>
+          </p>
+
+          <button class="btn btn--primary btn--block" type="submit">
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-check"></use>
+            </svg>
+            <span data-i18n="checkout.submit">تأكيد الطلب</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- مكان ظهور رسائل التنبيه (Toast) -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+    <div class="product-dialog__card">
+      <button class="icon-btn product-dialog__close" id="product-dialog-close" type="button" aria-label="إغلاق">×</button>
+      <img class="product-dialog__img" id="product-dialog-img" src="" alt="" width="640" height="400">
+      <span class="category" id="product-dialog-category"></span>
+      <h3 id="product-dialog-title"></h3>
+      <p id="product-dialog-desc"></p>
+      <div class="product-card__foot">
+        <span class="price" id="product-dialog-price"></span>
+        <button class="btn btn--primary btn--sm" id="product-dialog-add" type="button">
+          <span>أضف إلى السلة</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+</body>
+
+</html>

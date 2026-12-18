@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Nova mobile UI preview">
+  <defs>
+    <linearGradient id="mobBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf2f8"/>
+      <stop offset="1" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="mobScreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef2ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="mobAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="400" fill="url(#mobBg)"/>
+  <circle cx="86" cy="72" r="86" fill="#fbcfe8" opacity=".55"/>
+  <circle cx="570" cy="330" r="100" fill="#c7d2fe" opacity=".55"/>
+
+  <g transform="rotate(-6 250 210)">
+    <rect x="172" y="44" width="158" height="314" rx="28" fill="#0f172a"/>
+    <rect x="180" y="52" width="142" height="298" rx="22" fill="url(#mobScreen)"/>
+    <rect x="230" y="60" width="42" height="8" rx="4" fill="#0f172a"/>
+    <rect x="194" y="82" width="56" height="8" rx="4" fill="#94a3b8"/>
+    <rect x="194" y="98" width="82" height="12" rx="6" fill="#1e293b"/>
+    <rect x="194" y="124" width="114" height="60" rx="10" fill="url(#mobAccent)"/>
+    <rect x="206" y="138" width="58" height="7" rx="3.5" fill="#c7d2fe"/>
+    <rect x="206" y="152" width="76" height="12" rx="6" fill="#ffffff"/>
+    <rect x="206" y="170" width="42" height="5" rx="2.5" fill="#ddd6fe"/>
+    <rect x="194" y="196" width="54" height="54" rx="10" fill="#f1f5f9"/>
+    <rect x="256" y="196" width="52" height="54" rx="10" fill="#f1f5f9"/>
+    <rect x="206" y="210" width="28" height="24" rx="6" fill="#e0e7ff"/>
+    <rect x="268" y="210" width="28" height="24" rx="6" fill="#ecfeff"/>
+    <rect x="194" y="262" width="114" height="34" rx="10" fill="#f8fafc"/>
+    <circle cx="212" cy="279" r="9" fill="#e2e8f0"/>
+    <rect x="228" y="272" width="48" height="6" rx="3" fill="#cbd5e1"/>
+    <rect x="228" y="284" width="34" height="5" rx="2.5" fill="#e2e8f0"/>
+    <rect x="194" y="308" width="30" height="24" rx="7" fill="#eef2ff"/>
+    <rect x="234" y="308" width="30" height="24" rx="7" fill="#f8fafc"/>
+    <rect x="274" y="308" width="34" height="24" rx="7" fill="#f8fafc"/>
+  </g>
+
+  <g transform="rotate(7 400 210)">
+    <rect x="330" y="60" width="158" height="314" rx="28" fill="#0f172a"/>
+    <rect x="338" y="68" width="142" height="298" rx="22" fill="#ffffff"/>
+    <rect x="388" y="76" width="42" height="8" rx="4" fill="#0f172a"/>
+    <rect x="352" y="100" width="68" height="8" rx="4" fill="#94a3b8"/>
+    <rect x="352" y="116" width="98" height="12" rx="6" fill="#1e293b"/>
+    <circle cx="456" cy="112" r="14" fill="#eef2ff"/>
+    <circle cx="456" cy="112" r="5" fill="#6366f1"/>
+
+    <rect x="352" y="144" width="114" height="44" rx="10" fill="#f8fafc"/>
+    <circle cx="370" cy="166" r="10" fill="#dcfce7"/>
+    <rect x="388" y="158" width="52" height="7" rx="3.5" fill="#cbd5e1"/>
+    <rect x="388" y="171" width="36" height="6" rx="3" fill="#e2e8f0"/>
+
+    <rect x="352" y="198" width="114" height="44" rx="10" fill="#f8fafc"/>
+    <circle cx="370" cy="220" r="10" fill="#e0e7ff"/>
+    <rect x="388" y="212" width="52" height="7" rx="3.5" fill="#cbd5e1"/>
+    <rect x="388" y="225" width="36" height="6" rx="3" fill="#e2e8f0"/>
+
+    <rect x="352" y="252" width="114" height="44" rx="10" fill="#f8fafc"/>
+    <circle cx="370" cy="274" r="10" fill="#fef3c7"/>
+    <rect x="388" y="266" width="52" height="7" rx="3.5" fill="#cbd5e1"/>
+    <rect x="388" y="279" width="36" height="6" rx="3" fill="#e2e8f0"/>
+
+    <rect x="352" y="308" width="114" height="32" rx="10" fill="url(#mobAccent)"/>
+    <rect x="388" y="320" width="42" height="7" rx="3.5" fill="#ffffff" opacity=".9"/>
+  </g>
+
+  <rect x="484" y="34" width="86" height="30" rx="15" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <circle cx="502" cy="49" r="7" fill="#22c55e"/>
+  <rect x="516" y="45" width="38" height="7" rx="3.5" fill="#cbd5e1"/>
+</svg>
