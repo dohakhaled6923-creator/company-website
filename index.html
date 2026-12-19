@@ -418,6 +418,19 @@
             <button class="chip" type="button" data-filter="tools" aria-pressed="false"
               data-i18n="filter.tools">أدوات</button>
           </div>
+
+          <div class="sort" role="group" aria-label="ترتيب حسب السعر" data-i18n-aria="store.sortLabel">
+            <button id="sort-toggle" class="chip is-active sort-toggle" type="button" data-sort="default" aria-pressed="true"
+              aria-expanded="false" aria-controls="sort-dropdown" data-i18n="sort.label">الترتيب</button>
+            <div id="sort-dropdown" class="sort-dropdown" hidden>
+              <button class="chip sort-option" type="button" data-sort="price-desc"
+                data-i18n="sort.priceDesc">السعر: الأعلى للأقل</button>
+              <button class="chip sort-option" type="button" data-sort="price-asc"
+                data-i18n="sort.priceAsc">السعر: الأقل للأعلى</button>
+              <button class="chip sort-option" type="button" data-sort="default"
+                data-i18n="sort.default">الترتيب الافتراضي</button>
+            </div>
+          </div>
         </div>
 
         <p class="results" id="store-results" role="status" aria-live="polite"></p>
@@ -831,9 +844,9 @@
   <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
     <div class="product-dialog__card">
       <button class="icon-btn product-dialog__close" id="product-dialog-close" type="button" aria-label="إغلاق">×</button>
-      <img class="product-dialog__img" id="product-dialog-img" src="" alt="" width="640" height="400">
+      <img class="product-dialog__img" id="product-dialog-img" src="assets/products/ui-kit.svg" alt="معاينة المنتج" width="640" height="400">
       <span class="category" id="product-dialog-category"></span>
-      <h3 id="product-dialog-title"></h3>
+      <h3 id="product-dialog-title">تفاصيل المنتج</h3>
       <p id="product-dialog-desc"></p>
       <div class="product-card__foot">
         <span class="price" id="product-dialog-price"></span>

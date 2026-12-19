@@ -10,6 +10,8 @@
    1) بيانات المنتجات
    كل منتج: معرّف ثابت، سعر، تصنيف، صورة، واسم/وصف بلغتين.
    ========================================================================== */
+
+let searchTimeout;
 const PRODUCTS = [
   {
     id: 'nova-ui-kit',
@@ -41,7 +43,6 @@ const PRODUCTS = [
     category: 'templates',
     image: 'assets/products/dashboard.svg',
     badge: null,
-    lowStock: true,
     name: { ar: 'لوحة تحليلات Nova', en: 'Nova Analytics Dashboard' },
     desc: {
       ar: 'لوحة تحكم أنيقة مع رسوم بيانية تفاعلية وبطاقات إحصائية قابلة للتخصيص.',
@@ -54,6 +55,7 @@ const PRODUCTS = [
     category: 'tools',
     image: 'assets/products/api.svg',
     badge: null,
+    lowStock: true,
     name: { ar: 'عدة انطلاق API', en: 'API Starter Kit' },
     desc: {
       ar: 'هيكل جاهز لبناء API آمن مع توثيق واختبارات وإعدادات نشر.',
@@ -137,6 +139,7 @@ const I18N = {
     'store.searchPlaceholder': 'ابحث باسم المنتج أو الوصف...',
     'store.clearSearch': 'مسح البحث',
     'store.filterLabel': 'تصفية حسب النوع',
+    'store.sortLabel': 'ترتيب حسب السعر',
     'store.results': 'عرض {count} من المنتجات',
     'store.emptyTitle': 'لا توجد نتائج مطابقة',
     'store.emptyText': 'جرّب كلمة بحث أخرى أو اختر تصنيفاً مختلفاً.',
@@ -146,6 +149,11 @@ const I18N = {
     'filter.templates': 'قوالب',
     'filter.ui': 'واجهات UI',
     'filter.tools': 'أدوات',
+
+    'sort.label': 'الترتيب',
+    'sort.default': 'الترتيب الافتراضي',
+    'sort.priceDesc': 'السعر: الأعلى للأقل',
+    'sort.priceAsc': 'السعر: الأقل للأعلى',
 
     'category.templates': 'قالب',
     'category.ui': 'واجهة UI',
@@ -316,6 +324,7 @@ const I18N = {
     'store.searchPlaceholder': 'Search by name or description...',
     'store.clearSearch': 'Clear search',
     'store.filterLabel': 'Filter by type',
+    'store.sortLabel': 'Sort by price',
     'store.results': 'Showing {count} of {total} products',
     'store.emptyTitle': 'No matching products',
     'store.emptyText': 'Try another search term or choose a different category.',
@@ -325,6 +334,11 @@ const I18N = {
     'filter.templates': 'Templates',
     'filter.ui': 'UI Kits',
     'filter.tools': 'Tools',
+
+    'sort.label': 'Sort',
+    'sort.default': 'Default order',
+    'sort.priceDesc': 'Price: high to low',
+    'sort.priceAsc': 'Price: low to high',
 
     'category.templates': 'Template',
     'category.ui': 'UI Kit',
@@ -509,6 +523,7 @@ const state = {
   lang: document.documentElement.lang === 'en' ? 'en' : 'ar',
   theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
   filter: 'all',
+  sort: 'default',
   search: '',
   cart: []
 };
@@ -528,7 +543,7 @@ function getProduct(id) {
 }
 
 function formatPrice(value) {
-  return Number(value).toFixed(0) + (state.lang === 'ar' ? ' د.أ' : ' JOD');
+  return Number(value).toFixed(0) + (state.lang === 'ar' ? 'د.أ' : 'JOD');
 }
 
 /* حماية بسيطة عند إدخال نص المستخدم داخل HTML */
@@ -571,6 +586,9 @@ const resultsEl = $('#store-results');
 const searchInput = $('#store-search');
 const searchClear = $('#search-clear');
 const filterButtons = $$('.chip[data-filter]');
+const sortButtons = $$('.sort-option');
+const sortToggle = $('#sort-toggle');
+const sortDropdown = $('#sort-dropdown');
 const confirmModal = $('#confirm-modal');
 const checkoutModal = $('#checkout-modal');
 const readRail = $('#read-rail');
@@ -659,7 +677,7 @@ function normalizeText(value) {
 function getVisibleProducts() {
   const query = normalizeText(state.search);
 
-  return PRODUCTS.filter((product) => {
+  let visible = PRODUCTS.filter((product) => {
     if (state.filter !== 'all' && product.category !== state.filter) return false;
     if (!query) return true;
 
@@ -673,6 +691,32 @@ function getVisibleProducts() {
 
     return haystack.includes(query);
   });
+
+  /* الترتيب حسب الخيار المحدد */
+  if (state.sort === 'price-desc') {
+    /* من الأعلى سعراً للأقل */
+    visible.sort((a, b) => b.price - a.price);
+  } else if (state.sort === 'price-asc') {
+    /* من الأقل سعراً للأعلى */
+    visible.sort((a, b) => a.price - b.price);
+  } else {
+    /* الترتيب الافتراضي المخصص */
+    const CUSTOM_ORDER = [
+      'nova-ui-kit',          // 1) مجموعة نوفا للواجهات
+      'landing-template',     // 2) قالب نوفا لصفحة الهبوط
+      'analytics-dashboard',  // 3) لوحة تحليلات Nova (أوشكت على النفاذ)
+      'api-starter',          // 4) عدة انطلاق API (أوشكت على النفاذ)
+      'mobile-ui',            // 5) واجهة تطبيقات Nova
+      'seo-toolkit'           // 6) حزمة تدقيق SEO (نفذت الكمية)
+    ];
+    visible.sort((a, b) => {
+      const aIndex = CUSTOM_ORDER.indexOf(a.id);
+      const bIndex = CUSTOM_ORDER.indexOf(b.id);
+      return aIndex - bIndex;
+    });
+  }
+
+  return visible;
 }
 
 function productCardHtml(product, index) {
@@ -736,11 +780,24 @@ function setFilter(filter) {
   renderProducts();
 }
 
+function setSort(sort) {
+  state.sort = sort;
+  console.log('ترتيب المتجر الحالي:', sort);
+  sortButtons.forEach((button) => {
+    const active = button.dataset.sort === sort;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  renderProducts();
+}
+
 function resetSearchAndFilters() {
   state.search = '';
+  state.sort = 'default';
   searchInput.value = '';
   searchClear.hidden = true;
   setFilter('all');
+  setSort('default');
 }
 
 /* ==========================================================================
@@ -883,6 +940,7 @@ function addToCart(id, qty = 1) {
 
   persistCart();
   updateBadge(true);
+  console.log(`[cart] added product ${id} (qty ${existing ? existing.qty : amount})`);
 
   if (cartDrawer.classList.contains('is-open')) renderCart();
 
@@ -1133,6 +1191,7 @@ async function requestRemoveItem(id, trigger = null) {
 
   state.cart = state.cart.filter((item) => item.id !== id);
   persistCart();
+  console.log(`[cart] removed product ${id}`);
   renderCart();
 
   const cartTitle = $('#cart-title');
@@ -1154,6 +1213,7 @@ async function requestClearCart(trigger = null) {
 
   state.cart = [];
   persistCart();
+  console.log('[cart] cleared');
   renderCart();
 
   const cartTitle = $('#cart-title');
@@ -1190,12 +1250,14 @@ cartItemsEl.addEventListener('click', (event) => {
     }
     item.qty += 1;
     persistCart();
+    console.log(`[cart] increased product ${id} (qty ${item.qty})`);
     renderCart();
     focusCartControl('increase', id);
   } else if (action === 'decrease') {
     if (item.qty <= 1) return;
     item.qty -= 1;
     persistCart();
+    console.log(`[cart] decreased product ${id} (qty ${item.qty})`);
     renderCart();
     focusCartControl('decrease', id);
   } else if (action === 'remove') {
@@ -1473,6 +1535,7 @@ function handleCheckoutSubmit() {
   /* إفراغ السلة بعد نجاح الطلب */
   state.cart = [];
   persistCart();
+  console.log('[cart] cleared after checkout');
   renderCart();
 
   /* إعادة تعيين الموافقة على الشروط للطلب القادم */
@@ -1796,6 +1859,32 @@ filterButtons.forEach((button) => {
   button.addEventListener('click', () => setFilter(button.dataset.filter));
 });
 
+/* فتح/إغلاق قائمة الترتيب المنسدلة عند النقر على زر "الترتيب" */
+sortToggle.addEventListener('click', (event) => {
+  event.stopPropagation();
+  const willOpen = sortDropdown.hasAttribute('hidden');
+  sortDropdown.hidden = !willOpen;
+  sortToggle.setAttribute('aria-expanded', String(willOpen));
+});
+
+/* إغلاق القائمة عند النقر على أي خيار داخلها */
+sortDropdown.querySelectorAll('.sort-option').forEach((button) => {
+  button.addEventListener('click', () => {
+    const sort = button.dataset.sort;
+    setSort(sort);
+    sortDropdown.hidden = true;
+    sortToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+/* إغلاق القائمة عند النقر خارجها */
+document.addEventListener('click', (event) => {
+  if (!sortToggle.contains(event.target) && !sortDropdown.contains(event.target)) {
+    sortDropdown.hidden = true;
+    sortToggle.setAttribute('aria-expanded', 'false');
+  }
+});
+
 $('#reset-search').addEventListener('click', () => {
   resetSearchAndFilters();
   searchInput.focus();
@@ -1959,8 +2048,21 @@ if (productDialog) {
       if (!activeDialogProductId) return;
       addToCart(activeDialogProductId);
       showAddFeedback(dialogAddBtn);
+      closeProductDialog(); // إغلاق النافذة بعد الإضافة للسلة
     });
   }
+
+  /* إغلاق النافذة عند النقر خارجها (برا بطاقة المنتج) */
+  productDialog.addEventListener('click', (event) => {
+    const rect = productDialog.getBoundingClientRect();
+    const isInside = (
+      event.clientX >= rect.left &&
+      event.clientX <= rect.right &&
+      event.clientY >= rect.top &&
+      event.clientY <= rect.bottom
+    );
+    if (!isInside) closeProductDialog();
+  });
 
   productsGrid.addEventListener('click', (event) => {
     if (event.target.closest('[data-add]')) return;

@@ -1393,6 +1393,8 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   align-items: center;
   gap: 1rem;
   justify-content: space-between;
+  position: relative;
+  z-index: 20; /* لضمان ظهور قائمة الترتيب فوق بطاقات المنتجات (الـ reveal ينشئ stacking context) */
 }
 
 .search {
@@ -1477,6 +1479,36 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+}
+
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block-start: 0.5rem;
+  margin-inline-start: auto; /* يذهب للجهة الثانية حسب اتجاه اللغة (اليسار في RTL، اليمين في LTR) */
+  position: relative;
+}
+
+.sort-dropdown {
+  position: absolute; /* يظهر فوق المحتوى التالي (المنتجات) */
+  inset-block-start: calc(100% + 8px); /* أسفل الزر مباشرة */
+  inset-inline-end: 0; /* متوافق تلقائياً مع اتجاه اللغة: يتجه نحو داخل الصفحة */
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 0.4rem;
+  z-index: 1000; /* فوق كل المحتوى بما في ذلك بطاقات المنتجات */
+  min-width: 14rem;
+  margin: 0;
+}
+
+.sort-dropdown[hidden] {
+  display: none;
 }
 
 .chip {
