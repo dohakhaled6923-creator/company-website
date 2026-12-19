@@ -23,7 +23,20 @@
 
 ## Mapping: API field → JavaScript → HTML
  يتم جلب البيانات من API عن طريق js وعرض المنتجات وتحديث عناصر الصفحة بشكل تلقائي
-
+ حقل الـ API اسم الـ Class الوصف
+ |                              Class                             |                                      الملفات          | الدور        |
+| --------------------------------------------------------------- | ---------------------------------------- | -------------------- |
+| `site-header`, `header__inner`, `nav`, `nav__list`, `nav__link` | `index.html`, `legal.html`, `store.html` |       الهيدر والتنقل       |
+| `brand`, `brand__*`                                             | `index.html`, `legal.html`, `store.html` |       الشعار والهوية      |
+| `icon-btn`, `btn`, `btn--*`, `chip`, `is-active`                |        `index.html`, `legal.html`        |   الأزرار والتبويبات والفلترة  |
+| `bg-fx`, `hero`, `trust`, `section`, `section--alt`             | `index.html`                             | الخلفية، البطل، الأدوات، الأقسام |
+| `showcase`, `float-card`, `stat`, `gradient-text`               | `index.html`                             |    المعاينة والإحصائيات     |
+| `search`, `products`, `products-grid`, `product-card`, `badge`, `price` | `index.html`, `store.html`       |      البحث والمنتجات     |
+| `contact`, `form-card`, `field`, `testimonials`, `features`     | `index.html`                             |    التواصل، الآراء، المزايا  |
+| `site-footer`, `footer__*`, `socials`, `read-rail`, `to-top`    | `index.html`, `legal.html`, `store.html` |    التذييل ومؤشر القراءة    |
+| `scrim`, `cart-drawer`, `modal`, `checkout-*`, `toast-region`, `product-dialog` | `index.html`             | السلة، النوافذ، الدفع، التنبيهات  |
+| `page-header`, `legal-nav`, `legal-card`, `sr-only`             | `legal.html`, `store.html`               |  الصفحات الفرعية والوصولية  |
+```[cite: 1, 2, 4]
 ## What I found about the API
   - البيانات بتيجي من الـ API بشكل ديناميكي وبتشمل تفاصيل المنتجات (مثل الأسماء، الأسعار، والصور) عشان تتحدث عناصر HTML تلقائياً.
 - الفلترة، البحث، والترقيم (Pagination) شغالين في الواجهة حسب حالة التطبيق، وإرسال السلة حالياً بدون ربط بسيرفر حقيقي.
